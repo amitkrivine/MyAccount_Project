@@ -25,20 +25,35 @@ window.addNewAction = () => {
     let description = document.getElementById("description").value;
     let amount = document.getElementById("amount").value;
 
-    manager.addAction(new Action(type, description, amount));
-
-    actionsToTable();
-
-    document.getElementById("description").value = "";
-    document.getElementById("amount").value = "";
-
-    console.log(manager.actions);
+    if (amount == null) return;
+    else if (amount == "") {
+        alert("Amount is missing");
+        return;
+        }
+        else {
+        manager.addAction(new Action(type, description, amount));
+        
+        actionsToTable();
+        
+        document.getElementById("description").value = "";
+        document.getElementById("amount").value = "";
+        
+        console.log(manager.actions);
+    }
 }
 
 // update existing transaction amount
 window.updateAmount = (actionId) => {
     let newAmount = prompt("Enter new amount: ")
-    if (newAmount == null || newAmount == "") alert("Sorry, wrong input");
+    if (newAmount == null) return;
+    else if (newAmount == "") {
+        alert("Amount is missing");
+        return;
+        }
+    else if (isNaN(newAmount)) {
+        alert("Only numbers are allowed");
+        return;
+        }
     else {
         manager.updateAction(actionId, +newAmount);
         actionsToTable();
